@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="A polished starter index.html — responsive, accessible, and ready to customize." />
+  <title>Starter Page — index.html</title>
+
+  <!-- Basic favicon (SVG data URI) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2240%22 fill=%22%233b82f6%22/></svg>">
+
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --muted:#9aa4b2;
+      --accent:#3b82f6;
+      --accent-2:#06b6d4;
+      --glass: rgba(255,255,255,0.03);
+      --radius:14px;
+      --max-width:1100px;
+      --shadow: 0 6px 20px rgba(2,6,23,0.6);
+      --radius-sm:10px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: linear-gradient(180deg,#071026 0%, #071021 60%), var(--bg);
+      color:#e6eef6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+      display:flex;
+      justify-content:center;
+      padding:32px 18px;
+    }
+
+    .wrap{
+      width:100%;
+      max-width:var(--max-width);
+      display:flex;
+      flex-direction:column;
+      gap:28px;
+    }
+
+    /* NAV */
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      text-decoration:none;
+      color:inherit;
+    }
+    .logo{
+      width:44px;height:44px;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      border-radius:10px;
+      display:inline-grid;
+      place-items:center;
+      box-shadow: var(--shadow);
+      flex-shrink:0;
+    }
+    .logo svg{filter:drop-shadow(0 4px 14px rgba(59,130,246,0.18));}
+
+    nav ul{
+      list-style:none;
+      margin:0;padding:0;
+      display:flex;
+      gap:14px;
+      align-items:center;
+    }
+    nav a{
+      color:var(--muted);
+      text-decoration:none;
+      font-weight:600;
+      font-size:15px;
+      padding:8px 12px;
+      border-radius:9px;
+    }
+    nav a:hover, nav a:focus{color:var(--accent); outline:none; background:rgba(255,255,255,0.02)}
+
+    .cta{
+      background:linear-gradient(90deg,var(--accent),var(--accent-2));
+      color:#021025;
+      padding:9px 14px;
+      border-radius:10px;
+      font-weight:700;
+      text-decoration:none;
+      box-shadow: 0 8px 30px rgba(3,105,161,0.16);
+    }
+
+    /* Mobile nav toggle (hidden on wide screens) */
+    .menu-toggle{
+      display:none;
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.04);
+      padding:8px;
+      border-radius:10px;
+      color:var(--muted);
+    }
+
+    /* HERO */
+    .hero{
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:28px;
+      align-items:center;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      padding:28px;
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+
+    .eyebrow{color:var(--accent); font-weight:700; letter-spacing:0.6px; font-size:13px}
+    h1{margin:6px 0 8px; font-size:32px; line-height:1.05}
+    p.lead{color:var(--muted); margin:0 0 18px;}
+
+    .hero-illustration{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+      padding:20px;
+      border-radius:12px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      align-items:center;
+      justify-content:center;
+      min-height:220px;
+    }
+
+    .feature-grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+      margin-top:18px;
+    }
+    .card{
+      background:var(--card);
+      padding:12px;
+      border-radius:12px;
+      box-shadow: 0 6px 18px rgba(2,6,23,0.45);
+      border:1px solid rgba(255,255,255,0.02);
+    }
+    .card h3{font-size:14px; margin:0 0 6px}
+    .card p{font-size:13px; color:var(--muted); margin:0}
+
+    /* CONTACT / Form */
+    form{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    input,textarea{
+      background:var(--glass);
+      border:1px solid rgba(255,255,255,0.03);
+      color:inherit;
+      padding:10px 12px;
+      border-radius:10px;
+      font-size:14px;
+      outline:none;
+    }
+    input:focus, textarea:focus{box-shadow: 0 6px 18px rgba(59,130,246,0.12); border-color: rgba(59,130,246,0.6)}
+    .row{display:flex; gap:10px}
+    .row > *{flex:1}
+
+    button[type="submit"]{
+      background:linear-gradient(90deg,var(--accent),var(--accent-2));
+      border:none;
+      color:#021025;
+      padding:10px 14px;
+      border-radius:10px;
+      font-weight:700;
+      cursor:pointer;
+    }
+
+    footer{
+      margin-top:6px;
+      color:var(--muted);
+      font-size:13px;
+      text-align:center;
+    }
+
+    /* Small screens */
+    @media (max-width:980px){
+      .hero{ grid-template-columns: 1fr; }
+      .feature-grid{ grid-template-columns: repeat(2,1fr) }
+      .menu-toggle{ display:inline-flex }
+      nav ul{ display:none }
+    }
+    @media (max-width:560px){
+      .feature-grid{ grid-template-columns: 1fr }
+      h1{ font-size:26px }
+    }
+
+    /* small animation */
+    .float {
+      animation: float 6s ease-in-out infinite;
+      transform-origin:center;
+    }
+    @keyframes float {
+      0%{ transform: translateY(0) }
+      50%{ transform: translateY(-8px) }
+      100%{ transform: translateY(0) }
+    }
+
+    /* simple visually-hidden util for accessibility */
+    .sr-only{
+      position:absolute!important;
+      width:1px;height:1px;
+      padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);
+      white-space:nowrap;border:0;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap" role="document">
+    <header>
+      <a href="#" class="brand" aria-label="Homepage">
+        <span class="logo" aria-hidden="true">
+          <!-- simple SVG mark -->
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 12c0-4.97 4.03-9 9-9s9 4.03 9 9-4.03 9-9 9S3 16.97 3 12z" fill="white" opacity="0.12"/>
+            <path d="M7 12a5 5 0 0 1 9.9-1" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <div>
+          <div style="font-weight:800">Starter</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px">Clean & responsive</div>
+        </div>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">Menu</button>
+        <ul id="mainNav">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#docs">Docs</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a class="cta" href="#contact">Get started</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="heroHeading">
+        <div>
+          <span class="eyebrow">Built for speed</span>
+          <h1 id="heroHeading">A modern HTML starter you can customize — fast.</h1>
+          <p class="lead">Accessible, responsive, and tiny. Use this file as the basis for a portfolio, micro-site, or prototype. No toolchain required.</p>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <a class="cta" href="#contact">Try it now</a>
+            <a style="padding:9px 12px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.04);text-decoration:none;color:var(--muted);" href="#features">See features</a>
+          </div>
+
+          <div class="feature-grid" id="features" style="margin-top:18px">
+            <div class="card">
+              <h3>Responsive</h3>
+              <p>Layouts that work on phones, tablets, and desktop without external frameworks.</p>
+            </div>
+            <div class="card">
+              <h3>Accessible</h3>
+              <p>Semantic HTML, keyboard-friendly controls and focus styles included.</p>
+            </div>
+            <div class="card">
+              <h3>Lightweight</h3>
+              <p>Small file size and no external dependencies — easy to host anywhere.</p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-illustration" aria-hidden="false">
+          <!-- fun decorative illustration -->
+          <svg class="float" width="210" height="160" viewBox="0 0 210 160" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Decorative illustration">
+            <rect x="6" y="6" width="198" height="148" rx="12" fill="url(#g)" stroke="rgba(255,255,255,0.03)"/>
+            <defs>
+              <linearGradient id="g" x1="0" x2="1">
+                <stop offset="0" stop-color="#071026"/>
+                <stop offset="1" stop-color="#042433"/>
+              </linearGradient>
+            </defs>
+            <g transform="translate(24,28)" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1.2">
+              <rect x="0" y="0" width="160" height="92" rx="8" />
+              <path d="M6 26h148M6 48h148" />
+            </g>
+          </svg>
+
+          <div style="text-align:center;max-width:260px">
+            <strong style="display:block;margin-bottom:6px">No setup required</strong>
+            <div style="color:var(--muted);font-size:13px">Just edit this file — modify styles, replace content, and ship.</div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="docs" style="display:grid;grid-template-columns:1fr 320px;gap:18px;margin-top:16px;align-items:start">
+        <article class="card" style="padding:18px">
+          <h2 style="margin-top:0">How to use this file</h2>
+          <ol style="color:var(--muted);margin:10px 0 0 18px;padding:0">
+            <li>Open `index.html` in your browser to preview.</li>
+            <li>Edit content, styles, and add assets (images, fonts) in the same folder.</li>
+            <li>When ready, upload to any static host (GitHub Pages, Netlify, Vercel, S3).</li>
+          </ol>
+        </article>
+
+        <aside class="card" style="padding:14px">
+          <h3 style="margin:0 0 8px">Quick tips</h3>
+          <ul style="color:var(--muted);margin:8px 0 0 18px">
+            <li>Replace the SVG logo with your mark.</li>
+            <li>Use semantic elements for content (article, section, nav).</li>
+            <li>Add small JS only where needed for performance.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <section id="contact" style="margin-top:14px" aria-labelledby="contactHeading">
+        <div class="card" style="padding:18px">
+          <h2 id="contactHeading">Contact / Try it</h2>
+          <p style="color:var(--muted);margin-top:6px">This contact form uses client-side validation only (no back-end). You can wire it to your API or a service like Formspree.</p>
+          <form id="contactForm" novalidate>
+            <div class="row">
+              <input id="name" name="name" type="text" placeholder="Your name" required aria-required="true" />
+              <input id="email" name="email" type="email" placeholder="Your email" required aria-required="true" />
+            </div>
+            <textarea id="message" name="message" rows="4" placeholder="Tell us a little about your project..." required aria-required="true"></textarea>
+            <div style="display:flex;gap:10px;align-items:center">
+              <button type="submit">Send message</button>
+              <div id="status" style="color:var(--muted);font-size:13px">No server connected — demo only.</div>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div>Made with ❤️ · <strong>index.html</strong> starter — © <span id="year"></span></div>
+    </footer>
+  </div>
+
+  <script>
+    // set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // mobile nav toggle
+    const toggle = document.getElementById('menuToggle');
+    const nav = document.getElementById('mainNav');
+    toggle?.addEventListener('click', () => {
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!expanded));
+      if(nav.style.display === 'flex') nav.style.display = 'none';
+      else nav.style.display = 'flex';
+      // ensure nav is focusable for keyboard users after reveal
+      nav.querySelectorAll('a').forEach(a => a.tabIndex = expanded ? -1 : 0);
+    });
+
+    // basic client-side validation + submit simulation
+    const form = document.getElementById('contactForm');
+    const status = document.getElementById('status');
+    form.addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      const name = form.name.value.trim();
+      const email = form.email.value.trim();
+      const message = form.message.value.trim();
+      if (!name || !email || !message) {
+        status.textContent = 'Please fill out all fields.';
+        status.style.color = '#fca5a5';
+        return;
+      }
+      // simple email pattern
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailPattern.test(email)) {
+        status.textContent = 'Please enter a valid email address.';
+        status.style.color = '#fca5a5';
+        return;
+      }
+
+      status.style.color = 'var(--muted)';
+      status.textContent = 'Sending... (demo)';
+      // simulate a short delay
+      setTimeout(() => {
+        status.style.color = 'lightgreen';
+        status.textContent = 'Thanks — message simulated (no backend connected).';
+        form.reset();
+      }, 900);
+    });
+
+    // accessibility: hide nav links from tab sequence by default on small screens
+    if (window.matchMedia && window.matchMedia('(max-width:980px)').matches) {
+      document.querySelectorAll('#mainNav a').forEach(a => a.tabIndex = -1);
+    }
+  </script>
+</body>
+</html>
